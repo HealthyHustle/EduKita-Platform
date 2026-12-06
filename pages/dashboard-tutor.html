@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="Dashboard Mitra Pengajar EduKita - Kelola kelas bimbingan, jadwal mengajar, modul pembelajaran, dokumentasi laporan absensi, dan pengajuan honorarium." />
+  <meta name="theme-color" content="#45B9E8" />
+  <title>Dashboard Pengajar - EduKita</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Core EduKita Global Stylesheet -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <!-- Dedicated Tutor Dashboard Custom Stylesheet (Refined SaaS & Mobile-First) -->
+  <link rel="stylesheet" href="dashboard-tutor.css" />
+</head>
+<body>
+
+  <!-- Root Dashboard Wrapper -->
+  <div class="tutor-app" id="tutor-app">
+    
+    <!-- Mobile Sidebar Drawer Backdrop Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         1. SIDEBAR KIRI (PERMANEN PADA DESKTOP & DRAWER PADA MOBILE)
+         ==================================================================== -->
+    <aside class="tutor-sidebar" id="tutor-sidebar" aria-label="Navigasi Menu Pengajar">
+      <div class="tutor-sidebar-inner">
+        
+        <!-- Brand Header Logo -->
+        <div class="sidebar-brand-header">
+          <a href="../index.html" class="sidebar-brand-logo" title="Kembali ke Beranda EduKita">
+            <div class="sidebar-logo-icon">
+              <img src="../assets/images/LOGO.png" alt="Logo EduKita" />
+            </div>
+            <div class="sidebar-brand-text">Edu<span>Kita</span></div>
+          </a>
+          <button type="button" class="sidebar-close-btn" id="btn-sidebar-close" aria-label="Tutup Menu Drawer">
+            <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+          </button>
+        </div>
+
+        <!-- Identitas Pengguna / Profil Tutor -->
+        <div class="sidebar-tutor-profile">
+          <div class="sidebar-tutor-avatar-wrap">
+            <img src="" alt="Foto Profil Tutor" class="sidebar-tutor-avatar" id="sidebar-tutor-avatar-img" />
+            <div class="sidebar-verified-badge" id="sidebar-verified-badge" title="Tutor Terverifikasi">
+              <i data-lucide="check" style="width: 10px; height: 10px; stroke-width: 3;"></i>
+            </div>
+          </div>
+          <div class="sidebar-tutor-info">
+            <span class="sidebar-tutor-role-pill">
+              <i data-lucide="sparkles" style="width: 10px; height: 10px;"></i> Pengajar
+            </span>
+            <div class="sidebar-tutor-name" id="sidebar-tutor-name">Mitra Tutor</div>
+            <div class="sidebar-tutor-status">
+              <span class="status-dot"></span>
+              <span id="sidebar-tutor-status-text">Menunggu Verifikasi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Title: Menu Utama Navigasi -->
+        <div class="sidebar-section-title">Menu Pengajar</div>
+
+        <!-- Enam Menu Navigasi Sidebar Wajib -->
+        <ul class="sidebar-menu-list">
+          <!-- 1. Dashboard -->
+          <li>
+            <button type="button" class="sidebar-nav-btn active" data-view="dashboard" data-tooltip="Dashboard">
+              <i data-lucide="layout-dashboard" style="width: 18px; height: 18px;"></i>
+              <span class="nav-label">Dashboard</span>
+            </button>
+          </li>
+
+          <!-- 2. Kelas Saya -->
+          <li>
+            <button type="button" class="sidebar-nav-btn" data-view="kelas" data-tooltip="Kelas Saya">
+              <i data-lucide="book-open" style="width: 18px; height: 18px;"></i>
+              <span class="nav-label">Kelas Saya</span>
+              <span class="nav-badge badge-blue" id="badge-nav-kelas" style="display: none;">0 Terima</span>
+            </button>
+          </li>
+
+          <!-- 3. Laporan -->
+          <li>
+            <button type="button" class="sidebar-nav-btn" data-view="laporan" data-tooltip="Laporan">
+              <i data-lucide="clipboard-check" style="width: 18px; height: 18px;"></i>
+              <span class="nav-label">Laporan</span>
+              <span class="nav-badge" id="badge-nav-laporan" style="display: none;">1 Menunggu</span>
+            </button>
+          </li>
+
+          <!-- 4. Profil Tutor -->
+          <li>
+            <button type="button" class="sidebar-nav-btn" data-view="profil" data-tooltip="Profil Tutor">
+              <i data-lucide="user-check" style="width: 18px; height: 18px;"></i>
+              <span class="nav-label">Profil Tutor</span>
+            </button>
+          </li>
+
+          <!-- 5. Pengajuan Fee -->
+          <li>
+            <button type="button" class="sidebar-nav-btn" data-view="fee" data-tooltip="Pengajuan Fee">
+              <i data-lucide="wallet" style="width: 18px; height: 18px;"></i>
+              <span class="nav-label">Pengajuan Fee</span>
+              <span class="nav-badge badge-blue" id="badge-nav-fee" style="display: none;">1 Siap</span>
+            </button>
+          </li>
+
+          <!-- 6. Modul Pembelajaran -->
+          <li>
+            <button type="button" class="sidebar-nav-btn" data-view="modul" data-tooltip="Modul Pembelajaran">
+              <i data-lucide="folder-archive" style="width: 18px; height: 18px;"></i>
+              <span class="nav-label">Modul Pembelajaran</span>
+              <span class="nav-badge badge-amber" id="badge-nav-modul" style="display: none;">1 Draft</span>
+            </button>
+          </li>
+        </ul>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+          <div class="sidebar-status-card">
+            <i data-lucide="shield-check" style="width: 16px; height: 16px;"></i>
+            <div>
+              <div class="sidebar-status-card-title" id="sidebar-status-card-title">Status Akun Pengajar</div>
+              <div class="sidebar-status-card-desc" id="sidebar-status-card-desc">Lengkapi profil &amp; verifikasi</div>
+            </div>
+          </div>
+
+          <button type="button" class="sidebar-logout-btn" id="sidebar-logout-btn" title="Keluar dari Akun">
+            <i data-lucide="log-out" style="width: 16px; height: 16px;"></i>
+            <span>Keluar Akun</span>
+          </button>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         2. MAIN WRAPPER & TOPBAR (DESKTOP COLLAPSE & MOBILE HAMBURGER)
+         ==================================================================== -->
+    <div class="tutor-main-wrapper">
+      
+      <!-- Topbar Header -->
+      <header class="tutor-topbar">
+        <div class="topbar-left">
+          <!-- Mobile Drawer Hamburger Toggle Button -->
+          <button type="button" class="btn-icon-toggle topbar-hamburger-mobile" id="btn-mobile-sidebar-toggle" aria-label="Buka Menu Drawer">
+            <i data-lucide="menu" style="width: 20px; height: 20px;"></i>
+          </button>
+
+          <!-- Mobile EduKita Brand Logo -->
+          <a href="../index.html" class="topbar-brand-mobile" aria-label="Kembali ke Beranda EduKita" style="text-decoration: none;">
+            <img src="../assets/images/LOGO.png" alt="Logo EduKita" class="topbar-mobile-logo-img" />
+            <span>Edu<span>Kita</span></span>
+          </a>
+
+          <!-- Desktop Sidebar Collapse Toggle Button -->
+          <button type="button" class="btn-icon-toggle topbar-collapse-desktop" id="btn-sidebar-collapse" title="Ciutkan / Lebarkan Sidebar">
+            <i data-lucide="panel-left-close" style="width: 20px; height: 20px;"></i>
+          </button>
+
+          <!-- Breadcrumb View Indicator (Desktop) -->
+          <div class="topbar-breadcrumbs">
+            <span class="breadcrumb-sub" id="topbar-breadcrumb-sub">Ruang Kerja</span>
+            <span class="breadcrumb-main" id="topbar-breadcrumb-main">Dashboard Pengajar</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Live Date Badge (Desktop) -->
+          <div class="topbar-live-date">
+            <i data-lucide="calendar" style="width: 14px; height: 14px; color: var(--brand-primary);"></i>
+            <span>Minggu, 8 Nov 2026</span>
+          </div>
+
+          <!-- Notification Bell Shortcut -->
+          <button type="button" class="btn-icon-toggle" id="btn-topbar-notification" title="Notifikasi Pengajar" onclick="TutorDashboard.switchView('laporan')">
+            <i data-lucide="bell" style="width: 18px; height: 18px;"></i>
+          </button>
+
+          <!-- Quick Return to Public Site -->
+          <a href="../index.html" class="btn btn-secondary btn-sm btn-topbar-portal" title="Kembali ke Beranda EduKita" style="min-height: 40px;">
+            <i data-lucide="home" style="width: 14px; height: 14px;"></i>
+            <span>Beranda</span>
+          </a>
+
+          <!-- Topbar Tutor Profile Shortcut -->
+          <div class="topbar-user-pill" onclick="TutorDashboard.switchView('profil')" title="Buka Pengaturan Profil">
+            <img src="" alt="Avatar" class="topbar-user-avatar" id="topbar-user-avatar-img" />
+            <span class="topbar-user-name" id="topbar-user-name-text">Mitra Tutor</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Canvas: Area Pergantian 6 Menu Tanpa Reload -->
+      <main class="tutor-content-canvas">
+
+        <!-- ================================================================
+             VIEW 1: MENU DASHBOARD
+             ================================================================ -->
+        <section class="dashboard-view-panel active" id="view-dashboard">
+          
+          <!-- Welcome Hero Banner -->
+          <div class="tutor-welcome-banner">
+            <div>
+              <div class="welcome-greeting-badge">
+                <i data-lucide="sparkles" style="width: 12px; height: 12px;"></i> Ruang Kerja Pengajar
+              </div>
+              <h1 class="welcome-banner-title">
+                Haii, <span id="dashboard-greeting-name">Mitra Tutor</span>! 👋
+              </h1>
+              <p class="welcome-banner-subtitle">
+                Selamat datang kembali di EduKita. Siap berbagi ilmu dan menginspirasi hari ini?
+              </p>
+            </div>
+            
+            <div class="welcome-rating-box">
+              <span class="welcome-rating-label">Rating Pengajar</span>
+              <span class="welcome-rating-value" id="welcome-rating-value">Belum ada rating</span>
+            </div>
+          </div>
+
+          <!-- 4 Statistic Cards Utama (Mobile: 2 Kolom, Desktop: 4 Kolom) -->
+          <div class="stat-cards-grid">
+            
+            <!-- CARD 1 — Kelas Aktif -->
+            <div class="stat-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-wrapper stat-icon-blue">
+                  <i data-lucide="book-open" style="width: 20px; height: 20px;"></i>
+                </div>
+                <span class="stat-pill">Aktif</span>
+              </div>
+              <div>
+                <div class="stat-value" id="stat-active-classes">0 Kelas Aktif</div>
+                <div class="stat-label">Siswa Bimbingan Aktif</div>
+              </div>
+              <button type="button" class="stat-action-btn" onclick="TutorDashboard.switchView('kelas')">
+                <span>Kelola Kelas</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i>
+              </button>
+            </div>
+
+            <!-- CARD 2 — Penawaran Aktif -->
+            <div class="stat-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-wrapper stat-icon-amber">
+                  <i data-lucide="inbox" style="width: 20px; height: 20px;"></i>
+                </div>
+                <span class="stat-pill">Baru</span>
+              </div>
+              <div>
+                <div class="stat-value" id="stat-pending-offers">0 Penawaran Aktif</div>
+                <div class="stat-label">Permintaan Sesi Belajar Masuk</div>
+              </div>
+              <button type="button" class="stat-action-btn" id="btn-stat-view-offers">
+                <span>Lihat Penawaran</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i>
+              </button>
+            </div>
+
+            <!-- CARD 3 — Peluang Mengajar -->
+            <div class="stat-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-wrapper stat-icon-emerald">
+                  <i data-lucide="compass" style="width: 20px; height: 20px;"></i>
+                </div>
+                <span class="stat-pill">Wilayah</span>
+              </div>
+              <div>
+                <div class="stat-value" id="stat-teaching-opportunities">0 Peluang</div>
+                <div class="stat-label">Siswa Mencari Tutor</div>
+              </div>
+              <button type="button" class="stat-action-btn" id="btn-stat-explore-opportunities">
+                <span>Jelajahi Peluang</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i>
+              </button>
+            </div>
+
+            <!-- CARD 4 — Sesi Mengajar -->
+            <div class="stat-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-wrapper stat-icon-indigo">
+                  <i data-lucide="check-circle-2" style="width: 20px; height: 20px;"></i>
+                </div>
+                <span class="stat-pill">Tuntas</span>
+              </div>
+              <div>
+                <div class="stat-value" id="stat-completed-sessions">0 Sesi</div>
+                <div class="stat-label">Total Sesi Bimbingan Tuntas</div>
+              </div>
+              <button type="button" class="stat-action-btn" onclick="TutorDashboard.switchView('kelas', { activeTab: 'history' })">
+                <span>Riwayat Sesi</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Shortcut Penerimaan Siswa (Hanya Siswa Pembayaran Lunas) -->
+          <div class="penerimaan-card" id="dashboard-penerimaan-card" style="margin-bottom: 1.25rem;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                <span class="status-badge badge-success">Penerimaan Siswa (Pembayaran Lunas)</span>
+              </div>
+              <h3 style="font-size: 1rem; font-weight: 800; color: var(--brand-navy);">
+                <span id="dashboard-penerimaan-count">0</span> Siswa Lunas Menunggu Diterima ke Kelas
+              </h3>
+              <p style="font-size: 0.8125rem; color: var(--brand-text-secondary);">
+                Hanya siswa yang telah menyelesaikan pembayaran yang masuk ke daftar penerimaan ini.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="TutorDashboard.switchView('kelas', { activeTab: 'penerimaan' })">
+              Buka Penerimaan Siswa
+            </button>
+          </div>
+
+          <!-- Section C: Pengingat Tutor (Actionable Alert Reminder Box) -->
+          <div class="reminder-box" id="dashboard-tutor-reminders">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Two Columns Grid: Jadwal Terdekat & Aktivitas Terbaru -->
+          <div class="dashboard-grid-two-cols">
+            
+            <!-- Section A: Jadwal Mengajar Terdekat -->
+            <div class="dashboard-card">
+              <div class="card-title-row">
+                <div>
+                  <h3 class="card-title">
+                    <i data-lucide="calendar" style="width: 18px; height: 18px; color: var(--brand-primary);"></i>
+                    Jadwal Mengajar Terdekat
+                  </h3>
+                  <div class="card-subtitle">Agenda bimbingan privat 7 hari ke depan</div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="TutorDashboard.switchView('kelas')">
+                  Lihat Semua
+                </button>
+              </div>
+
+              <div id="dashboard-upcoming-schedule">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Section B: Aktivitas Terbaru -->
+            <div class="dashboard-card">
+              <div class="card-title-row">
+                <div>
+                  <h3 class="card-title">
+                    <i data-lucide="activity" style="width: 18px; height: 18px; color: var(--brand-success);"></i>
+                    Aktivitas Terbaru
+                  </h3>
+                  <div class="card-subtitle">Log kegiatan dan verifikasi terkini</div>
+                </div>
+              </div>
+
+              <div class="activity-feed-list" id="dashboard-recent-activities">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ================================================================
+             VIEW 2: MENU KELAS SAYA
+             ================================================================ -->
+        <section class="dashboard-view-panel" id="view-kelas">
+          
+          <div class="view-header">
+            <h1 class="view-title">Kelas Saya</h1>
+            <p class="view-description">
+              Kelola seluruh kelas yang Anda tangani, pantau jadwal, dan lihat riwayat sesi pembelajaran.
+            </p>
+          </div>
+
+          <!-- Tiga Tab Utama -->
+          <div class="dashboard-tabs-bar">
+            <button type="button" class="dashboard-tab-btn active" id="tab-btn-kelas-aktif">
+              <i data-lucide="users" style="width: 16px; height: 16px;"></i>
+              <span>Kelas Berlangsung</span>
+            </button>
+            <button type="button" class="dashboard-tab-btn" id="tab-btn-kelas-penerimaan">
+              <i data-lucide="user-check" style="width: 16px; height: 16px;"></i>
+              <span>Penerimaan Siswa</span>
+              <span class="tab-badge-counter" id="badge-tab-penerimaan">0</span>
+            </button>
+            <button type="button" class="dashboard-tab-btn" id="tab-btn-kelas-history">
+              <i data-lucide="history" style="width: 16px; height: 16px;"></i>
+              <span>Riwayat Sesi</span>
+            </button>
+          </div>
+
+          <!-- Toolbar Pencarian & Filter Terpadu -->
+          <div class="filter-toolbar">
+            <div class="search-input-wrap">
+              <i data-lucide="search" style="width: 18px; height: 18px;"></i>
+              <input type="text" id="classes-search-input" placeholder="Cari nama siswa, sekolah, atau topik..." />
+            </div>
+
+            <div class="filter-selects-group">
+              <select class="custom-select-box" id="classes-filter-subject">
+                <option value="Semua">Semua Mata Pelajaran</option>
+                <option value="Matematika">Matematika</option>
+                <option value="Penalaran Kuantitatif">Penalaran Kuantitatif</option>
+                <option value="Fisika">Fisika</option>
+                <option value="Kimia">Kimia</option>
+              </select>
+
+              <select class="custom-select-box" id="classes-filter-status">
+                <option value="Semua">Semua Status</option>
+                <option value="Aktif">Aktif</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- TAB A: Panel Kelas Berlangsung -->
+          <div id="tab-panel-kelas-aktif">
+            <div class="classes-grid" id="active-classes-cards-grid">
+              <!-- Populated dynamically with action buttons: Lihat Detail, Buat Laporan, Lihat Jadwal -->
+            </div>
+          </div>
+
+          <!-- TAB B: Panel Penerimaan Siswa (Hanya Pembayaran Lunas) -->
+          <div id="tab-panel-kelas-penerimaan" style="display: none;">
+            <div class="privacy-alert-box" style="margin-bottom: 1.25rem;">
+              <i data-lucide="shield-check" style="width: 18px; height: 18px;"></i>
+              <div class="privacy-alert-text">
+                <strong>Aturan Penerimaan Siswa EduKita:</strong> Hanya siswa yang <strong>sudah menyelesaikan pembayaran (Lunas)</strong> yang akan tampil di halaman ini untuk Anda terima ke Kelas Aktif.
+              </div>
+            </div>
+            <div id="paid-students-acceptance-list" style="display: flex; flex-direction: column; gap: 1rem;">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- TAB C: Panel Riwayat Sesi Mengajar -->
+          <div id="tab-panel-kelas-history" style="display: none;">
+            <div class="data-table-container" tabindex="0" role="region" aria-label="Tabel Riwayat Sesi Mengajar">
+              <table class="custom-data-table">
+                <thead>
+                  <tr>
+                    <th>Nama Siswa &amp; Metode</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Tanggal Mengajar</th>
+                    <th>Durasi</th>
+                    <th>Status Laporan</th>
+                    <th>Status Absensi</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="session-history-table-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================================================================
+             VIEW 3: MENU LAPORAN MENGAJAR
+             ================================================================ -->
+        <section class="dashboard-view-panel" id="view-laporan">
+          
+          <div class="view-header">
+            <h1 class="view-title">Laporan Mengajar</h1>
+            <p class="view-description">
+              Dokumentasikan setiap kegiatan pembelajaran sebagai bentuk transparansi dan pertanggungjawaban tutor kepada EduKita.
+            </p>
+          </div>
+
+          <!-- Tabs: Formulir Laporan Baru vs Riwayat Laporan -->
+          <div class="dashboard-tabs-bar">
+            <button type="button" class="dashboard-tab-btn active" id="tab-btn-laporan-form">
+              <i data-lucide="file-plus" style="width: 16px; height: 16px;"></i>
+              <span>Formulir Laporan Baru</span>
+            </button>
+            <button type="button" class="dashboard-tab-btn" id="tab-btn-laporan-history">
+              <i data-lucide="clock" style="width: 16px; height: 16px;"></i>
+              <span>Riwayat Laporan Mengajar</span>
+              <span class="tab-badge-counter" id="reports-history-count-badge">0</span>
+            </button>
+          </div>
+
+          <!-- PANEL 1: FORMULIR LAPORAN MENGAJAR LENGKAP -->
+          <div id="tab-panel-laporan-form">
+            <form id="tutor-report-form" class="form-card" onsubmit="return false;">
+              
+              <!-- Selection of Class Session -->
+              <div class="form-group" style="background: var(--brand-bg); border: 1px solid var(--brand-border); border-radius: var(--radius-btn); padding: 0.875rem;">
+                <label class="form-label" for="report-class-select">
+                  Pilih Kelas / Sesi Siswa Bimbingan <span class="required-star">*</span>
+                </label>
+                <select class="form-control" id="report-class-select" required>
+                  <!-- Populated dynamically -->
+                </select>
+                <div style="font-size: 0.75rem; color: var(--brand-text-secondary); margin-top: 0.35rem;">
+                  Nama siswa dan mata pelajaran akan terisi secara otomatis sesuai kelas yang dipilih.
+                </div>
+              </div>
+
+              <!-- BAGIAN A — ABSENSI MENGAJAR (WAJIB DUA FOTO BERBEDA) -->
+              <div style="margin-bottom: 1.5rem;">
+                <h3 class="form-section-title">
+                  <i data-lucide="camera" style="width: 20px; height: 20px; color: var(--brand-primary);"></i>
+                  A. Absensi Mengajar (Wajib Unggah 2 Dokumentasi Foto Berbeda)
+                </h3>
+                <p class="form-section-desc">
+                  Unggah dua foto berbeda untuk membuktikan kehadiran dan transparansi sesi bimbingan belajar. Format file JPG, JPEG, atau PNG (Maksimal 5 MB per foto).
+                </p>
+
+                <!-- Catatan Privasi Perlindungan Siswa -->
+                <div class="privacy-alert-box">
+                  <i data-lucide="lock" style="width: 18px; height: 18px;"></i>
+                  <div class="privacy-alert-text">
+                    <strong>Catatan Privasi EduKita:</strong> Foto siswa digunakan secara khusus hanya untuk dokumentasi internal dan verifikasi mutu pembelajaran EduKita. Untuk siswa di bawah umur, dokumentasi wajib mengikuti persetujuan orang tua/wali. EduKita menjamin foto dan data pribadi siswa <strong>tidak akan pernah ditampilkan secara publik</strong>.
+                  </div>
+                </div>
+
+                <!-- Grid Dua Foto Wajib (Mobile: 1 Kolom, Desktop: 2 Kolom) -->
+                <div class="dual-photo-grid">
+                  
+                  <!-- FOTO 1 — SELFIE BERSAMA SISWA -->
+                  <div class="photo-uploader-box" id="photo-selfie-box">
+                    <input type="file" class="uploader-input-file" id="photo-selfie-input" accept="image/jpeg,image/png,image/jpg" />
+                    <input type="file" class="uploader-input-file" id="photo-selfie-camera-fallback" accept="image/*" capture="user" />
+
+                    <div class="uploader-empty-state">
+                      <i data-lucide="smile" style="width: 36px; height: 36px;"></i>
+                      <div class="uploader-title">Foto 1: Selfie Bersama Siswa <span class="required-star">*</span></div>
+                      <div class="uploader-desc">
+                        Ambil foto langsung dari kamera atau pilih dari galeri (JPG/PNG maks 5MB).
+                      </div>
+                      <div class="uploader-action-group">
+                        <button type="button" class="uploader-action-btn camera-primary" id="btn-camera-selfie">
+                          <i data-lucide="camera" style="width: 15px; height: 15px;"></i> Ambil dari Kamera
+                        </button>
+                        <button type="button" class="uploader-action-btn" id="btn-file-selfie">
+                          <i data-lucide="upload" style="width: 15px; height: 15px;"></i> Pilih File
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="uploader-preview-wrap">
+                      <img src="" alt="Pratinjau Foto Selfie" class="uploader-preview-img" id="preview-selfie-img" />
+                      <div class="uploader-preview-actions">
+                        <span>Foto Selfie Siap</span>
+                        <button type="button" class="uploader-remove-btn" id="remove-selfie-btn">Hapus / Ganti</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- FOTO 2 — DOKUMENTASI PROSES PEMBELAJARAN -->
+                  <div class="photo-uploader-box" id="photo-process-box">
+                    <input type="file" class="uploader-input-file" id="photo-process-input" accept="image/jpeg,image/png,image/jpg" />
+                    <input type="file" class="uploader-input-file" id="photo-process-camera-fallback" accept="image/*" capture="environment" />
+
+                    <div class="uploader-empty-state">
+                      <i data-lucide="book-open-check" style="width: 36px; height: 36px;"></i>
+                      <div class="uploader-title">Foto 2: Proses Pembelajaran <span class="required-star">*</span></div>
+                      <div class="uploader-desc">
+                        Foto langsung kegiatan belajar tutor dan siswa, buku, laptop, atau media belajar.
+                      </div>
+                      <div class="uploader-action-group">
+                        <button type="button" class="uploader-action-btn camera-primary" id="btn-camera-process">
+                          <i data-lucide="camera" style="width: 15px; height: 15px;"></i> Ambil dari Kamera
+                        </button>
+                        <button type="button" class="uploader-action-btn" id="btn-file-process">
+                          <i data-lucide="upload" style="width: 15px; height: 15px;"></i> Pilih File
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="uploader-preview-wrap">
+                      <img src="" alt="Pratinjau Foto Proses" class="uploader-preview-img" id="preview-process-img" />
+                      <div class="uploader-preview-actions">
+                        <span>Foto Proses Belajar Siap</span>
+                        <button type="button" class="uploader-remove-btn" id="remove-process-btn">Hapus / Ganti</button>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- BAGIAN B — HASIL MENGAJAR (11 KOLOM WAJIB + 1 OPSIONAL) -->
+              <div>
+                <h3 class="form-section-title">
+                  <i data-lucide="clipboard-list" style="width: 20px; height: 20px; color: var(--brand-primary);"></i>
+                  B. Hasil Pembelajaran &amp; Evaluasi Sesi
+                </h3>
+                <p class="form-section-desc">
+                  Isi seluruh kolom evaluasi pembelajaran dengan objektif dan mendalam.
+                </p>
+
+                <!-- Baris 1: Nama Siswa, Mata Pelajaran, Tanggal Pembelajaran -->
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label class="form-label" for="report-student-name">
+                      1. Nama Siswa <span class="required-star">*</span>
+                    </label>
+                    <input type="text" class="form-control" id="report-student-name" placeholder="Otomatis dari kelas terpilih" readonly required />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="report-subject">
+                      2. Mata Pelajaran <span class="required-star">*</span>
+                    </label>
+                    <input type="text" class="form-control" id="report-subject" placeholder="Otomatis dari kelas" readonly required />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="report-date">
+                      3. Tanggal Pembelajaran <span class="required-star">*</span>
+                    </label>
+                    <input type="date" class="form-control" id="report-date" required />
+                  </div>
+                </div>
+
+                <!-- Baris 2: Materi & Tujuan Pembelajaran -->
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="report-topic">
+                      4. Materi yang Diajarkan <span class="required-star">*</span>
+                    </label>
+                    <input type="text" class="form-control" id="report-topic" placeholder="Contoh: Turunan Fungsi Aljabar & Aturan Rantai" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="report-objectives">
+                      5. Tujuan Pembelajaran <span class="required-star">*</span>
+                    </label>
+                    <input type="text" class="form-control" id="report-objectives" placeholder="Contoh: Siswa mampu menurunkan fungsi perkalian aljabar" required />
+                  </div>
+                </div>
+
+                <!-- Baris 3: Hasil Pembelajaran yang Dicapai -->
+                <div class="form-group">
+                  <label class="form-label" for="report-results">
+                    6. Hasil Pembelajaran yang Dicapai <span class="required-star">*</span>
+                  </label>
+                  <textarea class="form-control" id="report-results" rows="3" placeholder="Uraikan materi apa saja yang berhasil diselesaikan dan capaian siswa selama sesi..." required></textarea>
+                </div>
+
+                <!-- Baris 4: Pemahaman Siswa terhadap Materi -->
+                <div class="form-group" style="background: var(--brand-bg); border: 1px solid var(--brand-border); border-radius: var(--radius-btn); padding: 0.875rem;">
+                  <label class="form-label">
+                    7. Pemahaman Siswa terhadap Materi <span class="required-star">*</span>
+                  </label>
+                  <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.35rem; margin-bottom: 0.5rem;">
+                    <label style="display: flex; align-items: center; gap: 0.35rem; font-size: 0.8125rem; cursor: pointer;">
+                      <input type="radio" name="student_understanding" value="Sangat Baik" checked />
+                      <span>Sangat Baik</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 0.35rem; font-size: 0.8125rem; cursor: pointer;">
+                      <input type="radio" name="student_understanding" value="Baik" />
+                      <span>Baik</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 0.35rem; font-size: 0.8125rem; cursor: pointer;">
+                      <input type="radio" name="student_understanding" value="Cukup" />
+                      <span>Cukup</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 0.35rem; font-size: 0.8125rem; cursor: pointer;">
+                      <input type="radio" name="student_understanding" value="Perlu Pengulangan" />
+                      <span>Perlu Pengulangan</span>
+                    </label>
+                  </div>
+                  <input type="text" class="form-control" id="report-understanding-notes" placeholder="Catatan tambahan tingkat pemahaman siswa terhadap konsep (misal: Cepat paham grafik, sedikit ragu berhitung pecahan)..." />
+                </div>
+
+                <!-- Baris 5: Kendala selama Pembelajaran & Evaluasi -->
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="report-challenges">
+                      8. Kendala selama Pembelajaran <span class="required-star">*</span>
+                    </label>
+                    <textarea class="form-control" id="report-challenges" rows="3" placeholder="Tuliskan kendala teknis, materi yang sulit dicerna, atau tulis 'Tidak ada kendala berarti'..." required></textarea>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="report-progress">
+                      9. Evaluasi dan Perkembangan Siswa <span class="required-star">*</span>
+                    </label>
+                    <textarea class="form-control" id="report-progress" rows="3" placeholder="Perkembangan kecepatan analisis siswa, keaktifan, dan daya serap..." required></textarea>
+                  </div>
+                </div>
+
+                <!-- Baris 6: Rekomendasi Materi & Catatan Tambahan -->
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="report-recommendations">
+                      10. Rekomendasi Materi untuk Pertemuan Berikutnya <span class="required-star">*</span>
+                    </label>
+                    <textarea class="form-control" id="report-recommendations" rows="3" placeholder="Rencana topik kelanjutan (misal: Latihan Turunan Trigonometri dan Masalah Optimasi)..." required></textarea>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="report-notes">
+                      11. Catatan Tambahan <span class="required-star">*</span>
+                    </label>
+                    <textarea class="form-control" id="report-notes" rows="3" placeholder="Catatan untuk orang tua/wali siswa atau pesan pengingat bimbingan..." required></textarea>
+                  </div>
+                </div>
+
+                <!-- Baris 7: Pengalaman Mengajar (OPSIONAL - TIDAK WAJIB) -->
+                <div class="form-group" style="background: var(--brand-warning-light); border: 1px solid #F8DFBA; border-radius: var(--radius-btn); padding: 0.875rem;">
+                  <label class="form-label" for="report-experience">
+                    Pengalaman Mengajar <span class="optional-pill">Opsional - Tidak Wajib</span>
+                  </label>
+                  <p style="font-size: 0.6875rem; color: #92580C; margin-bottom: 0.4rem;">
+                    Ceritakan pengalaman, kesan, atau momen menarik selama mengajar jika ingin berbagi cerita inspiratif dengan tim EduKita. Kolom ini tidak wajib diisi.
+                  </p>
+                  <textarea class="form-control" id="report-experience" rows="3" placeholder="Kesan mengajar hari ini, antusiasme siswa, atau metode baru yang dicoba..."></textarea>
+                </div>
+
+                <!-- Tombol Aksi Form Laporan -->
+                <div class="form-actions-bar">
+                  <button type="button" class="btn btn-secondary" id="btn-report-save-draft">
+                    <i data-lucide="save" style="width: 15px; height: 15px;"></i> Simpan sebagai Draft
+                  </button>
+                  <button type="submit" class="btn btn-primary" id="btn-report-submit">
+                    <i data-lucide="send" style="width: 15px; height: 15px;"></i> Kirim Laporan
+                  </button>
+                </div>
+
+              </div>
+
+            </form>
+          </div>
+
+          <!-- PANEL 2: RIWAYAT LAPORAN MENGAJAR -->
+          <div id="tab-panel-laporan-history" style="display: none;">
+            <!-- Toolbar Filter Riwayat Laporan -->
+            <div class="filter-toolbar">
+              <div class="search-input-wrap">
+                <i data-lucide="search" style="width: 18px; height: 18px;"></i>
+                <input type="text" id="reports-search-input" placeholder="Cari nama siswa atau materi..." />
+              </div>
+
+              <div class="filter-selects-group">
+                <select class="custom-select-box" id="reports-filter-status">
+                  <option value="Semua">Semua Status Laporan</option>
+                  <option value="Disetujui">Disetujui</option>
+                  <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+                  <option value="Draft">Draft</option>
+                  <option value="Perlu Revisi">Perlu Revisi</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="data-table-container" tabindex="0" role="region" aria-label="Tabel Riwayat Laporan Mengajar">
+              <table class="custom-data-table">
+                <thead>
+                  <tr>
+                    <th>Tanggal Mengajar</th>
+                    <th>Nama Siswa &amp; Topik</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Status Laporan</th>
+                    <th>Status Absensi</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="reports-history-table-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================================================================
+             VIEW 4: MENU PROFIL TUTOR
+             ================================================================ -->
+        <section class="dashboard-view-panel" id="view-profil">
+          
+          <div class="view-header" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem;">
+            <div>
+              <h1 class="view-title">Profil Tutor</h1>
+              <p class="view-description">
+                Lengkapi profil profesional Anda agar siswa dapat mengenal kompetensi, pengalaman, dan latar belakang pendidikan Anda.
+              </p>
+            </div>
+
+            <!-- Profile Action Buttons -->
+            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; width: 100%; justify-content: flex-start;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-profile-public-preview">
+                <i data-lucide="eye" style="width: 14px; height: 14px;"></i> Lihat Profil Publik
+              </button>
+              <button type="button" class="btn btn-outline-primary btn-sm" id="btn-profile-toggle-edit">
+                Edit Profil
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-profile-save" style="display: none;">
+                <i data-lucide="check" style="width: 14px; height: 14px;"></i> Simpan Perubahan
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Kelengkapan Profil Banner -->
+          <div class="profile-progress-banner">
+            <div style="flex: 1; min-width: 0;">
+              <div class="profile-progress-title">Kelengkapan Profil Pengajar EduKita</div>
+              <div class="profile-progress-desc">
+                Profil yang lengkap meningkatkan peluang Anda terpilih oleh siswa hingga 3.5x lipat.
+              </div>
+              <div class="profile-meter-track">
+                <div class="profile-meter-fill" id="profile-meter-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+            <div class="profile-progress-pct" id="profile-progress-pct">0%</div>
+          </div>
+
+          <!-- Tutor Profile Picture Uploader Card -->
+          <div class="tutor-avatar-uploader-card">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <img src="" alt="Foto Profil Tutor" id="prof-avatar-preview" style="width: 72px; height: 72px; border-radius: 18px; object-fit: cover; border: 2px solid var(--brand-border);" />
+              <div>
+                <h3 style="font-size: 0.9375rem; font-weight: 800; color: var(--brand-navy);">Foto Profil Tutor</h3>
+                <p style="font-size: 0.75rem; color: var(--brand-text-secondary); margin-top: 0.15rem;">
+                  Ditampilkan di sidebar, topbar, dan kartu katalog pencari tutor (JPG/PNG maks 5 MB).
+                </p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <input type="file" id="prof-avatar-input" class="uploader-input-file" accept="image/jpeg,image/png,image/jpg" />
+              <input type="file" id="prof-avatar-camera-fallback" class="uploader-input-file" accept="image/*" capture="user" />
+              <button type="button" class="btn btn-primary btn-sm" id="btn-upload-tutor-avatar">
+                <i data-lucide="image" style="width: 14px; height: 14px;"></i> Ganti Foto Profil
+              </button>
+              <button type="button" class="btn btn-outline-primary btn-sm" id="btn-camera-tutor-avatar">
+                <i data-lucide="camera" style="width: 14px; height: 14px;"></i> Kamera
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-remove-tutor-avatar" style="color: var(--brand-danger);">
+                Hapus Foto
+              </button>
+            </div>
+          </div>
+
+          <!-- Subnav Navigasi Bagian Profil (Horizontally Scrollable) -->
+          <div class="profile-subnav">
+            <button type="button" class="profile-subnav-btn active" data-section="sec-pribadi">A. Data Pribadi</button>
+            <button type="button" class="profile-subnav-btn" data-section="sec-kontak">B. Kontak</button>
+            <button type="button" class="profile-subnav-btn" data-section="sec-alamat">C. Alamat</button>
+            <button type="button" class="profile-subnav-btn" data-section="sec-bio">D. Bio &amp; Motivasi</button>
+            <button type="button" class="profile-subnav-btn" data-section="sec-pendidikan">E. Pendidikan</button>
+            <button type="button" class="profile-subnav-btn" data-section="sec-pengalaman">F. Pengalaman</button>
+            <button type="button" class="profile-subnav-btn" data-section="sec-prestasi">G. Prestasi &amp; Sertifikasi</button>
+            <button type="button" class="profile-subnav-btn" data-section="sec-portofolio">H. Portofolio</button>
+            <button type="button" class="profile-subnav-btn" data-section="sec-darurat">I. Kontak Darurat</button>
+            <button type="button" class="profile-subnav-btn" data-section="sec-rekening">J. Rekening Bank</button>
+          </div>
+
+          <!-- SECTION A: DATA PRIBADI -->
+          <div class="profile-section-panel form-card" id="sec-pribadi">
+            <h3 class="form-section-title">A. Data Pribadi</h3>
+            <p class="form-section-desc">Informasi dasar tutor untuk administrasi dan validasi akademik.</p>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label class="form-label" for="prof-name">Nama Lengkap</label>
+                <input type="text" class="form-control" id="prof-name" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-title">Spesialisasi / Gelar Singkat</label>
+                <input type="text" class="form-control" id="prof-title" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-student-status">Status Mahasiswa</label>
+                <input type="text" class="form-control" id="prof-student-status" readonly />
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label class="form-label" for="prof-birthplace">Tempat Lahir</label>
+                <input type="text" class="form-control" id="prof-birthplace" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-birthdate">Tanggal Lahir</label>
+                <input type="date" class="form-control" id="prof-birthdate" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-gender">Jenis Kelamin</label>
+                <input type="text" class="form-control" id="prof-gender" readonly />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="prof-university">Universitas</label>
+                <input type="text" class="form-control" id="prof-university" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-major">Program Studi</label>
+                <input type="text" class="form-control" id="prof-major" readonly />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="prof-semester">Semester Saat Ini</label>
+                <input type="text" class="form-control" id="prof-semester" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-nim">
+                  NIM <span class="optional-pill" style="color: var(--brand-primary); background: var(--brand-primary-light);">Verifikasi Internal</span>
+                </label>
+                <input type="text" class="form-control" id="prof-nim" readonly title="NIM bersifat privat untuk verifikasi internal EduKita" />
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION B: KONTAK -->
+          <div class="profile-section-panel form-card" id="sec-kontak" style="display: none;">
+            <h3 class="form-section-title">B. Informasi Kontak</h3>
+            <p class="form-section-desc">Saluran komunikasi aktif untuk koordinasi sesi bimbingan.</p>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label class="form-label" for="prof-email">Email EduKita</label>
+                <input type="email" class="form-control" id="prof-email" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-wa">Nomor WhatsApp Aktif</label>
+                <input type="text" class="form-control" id="prof-wa" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-altphone">Nomor Telepon Alternatif</label>
+                <input type="text" class="form-control" id="prof-altphone" readonly />
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION C: ALAMAT -->
+          <div class="profile-section-panel form-card" id="sec-alamat" style="display: none;">
+            <h3 class="form-section-title">C. Alamat Domisili</h3>
+            <p class="form-section-desc">Alamat tutor untuk penugasan bimbingan belajar tatap muka terdekat.</p>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label class="form-label" for="prof-province">Provinsi</label>
+                <input type="text" class="form-control" id="prof-province" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-city">Kota / Kabupaten</label>
+                <input type="text" class="form-control" id="prof-city" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-district">Kecamatan</label>
+                <input type="text" class="form-control" id="prof-district" readonly />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="prof-address">Alamat Lengkap</label>
+                <input type="text" class="form-control" id="prof-address" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-postal">Kode Pos</label>
+                <input type="text" class="form-control" id="prof-postal" readonly />
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION D: BIO DAN MOTIVASI -->
+          <div class="profile-section-panel form-card" id="sec-bio" style="display: none;">
+            <h3 class="form-section-title">D. Bio dan Motivasi Pribadi</h3>
+            <p class="form-section-desc">Deskripsi diri yang menggambarkan dedikasi dan metode mengajar Anda.</p>
+
+            <div class="form-group">
+              <label class="form-label" for="prof-bio">Deskripsi Singkat Tentang Diri</label>
+              <textarea class="form-control" id="prof-bio" rows="3" readonly></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="prof-teaching-style">Gaya &amp; Pendekatan Mengajar</label>
+              <textarea class="form-control" id="prof-teaching-style" rows="3" readonly></textarea>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="prof-reason">Alasan Ingin Menjadi Tutor EduKita</label>
+                <textarea class="form-control" id="prof-reason" rows="3" readonly></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prof-motivation">Motivasi Pribadi dalam Dunia Pendidikan</label>
+                <textarea class="form-control" id="prof-motivation" rows="3" readonly></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION E: PENDIDIKAN -->
+          <div class="profile-section-panel form-card" id="sec-pendidikan" style="display: none;">
+            <h3 class="form-section-title">E. Riwayat Pendidikan Formal</h3>
+            <p class="form-section-desc">Jenjang pendidikan tinggi yang sedang atau telah ditempuh.</p>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label class="form-label" for="prof-edu-univ">Nama Universitas</label>
+                <input type="text" class="form-control" id="prof-edu-univ" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-edu-major">Program Studi</label>
+                <input type="text" class="form-control" id="prof-edu-major" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-edu-level">Jenjang Pendidikan</label>
+                <input type="text" class="form-control" id="prof-edu-level" readonly />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="prof-edu-start">Tahun Masuk</label>
+                <input type="text" class="form-control" id="prof-edu-start" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-edu-grad">Tahun Perkiraan Lulus</label>
+                <input type="text" class="form-control" id="prof-edu-grad" readonly />
+              </div>
+            </div>
+
+            <div id="prof-edu-doc-badge">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- SECTION F: PENGALAMAN -->
+          <div class="profile-section-panel form-card" id="sec-pengalaman" style="display: none;">
+            <h3 class="form-section-title">F. Pengalaman Mengajar</h3>
+            <p class="form-section-desc">Catatan pengalaman mengajar sebelumnya (boleh kosong jika belum pernah mengajar).</p>
+
+            <div id="prof-experiences-list" style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- SECTION G: PRESTASI & SERTIFIKASI -->
+          <div class="profile-section-panel form-card" id="sec-prestasi" style="display: none;">
+            <h3 class="form-section-title">G. Prestasi dan Sertifikasi</h3>
+            <p class="form-section-desc">Pencapaian kompetisi dan lisensi pedagogi pengajar.</p>
+
+            <div id="prof-achievements-list" style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- SECTION H: PORTOFOLIO -->
+          <div class="profile-section-panel form-card" id="sec-portofolio" style="display: none;">
+            <h3 class="form-section-title">H. Portofolio &amp; Karya Proyek</h3>
+            <p class="form-section-desc">Materi, bank soal, atau artikel edukasi yang telah Anda rancang.</p>
+
+            <div id="prof-portfolios-list" style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- SECTION I: KONTAK DARURAT (PRIVAT) -->
+          <div class="profile-section-panel form-card" id="sec-darurat" style="display: none;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+              <h3 class="form-section-title" style="margin-bottom: 0;">I. Kontak Darurat</h3>
+              <span class="status-badge badge-warning">
+                <i data-lucide="lock" style="width: 11px; height: 11px;"></i> Data Privat
+              </span>
+            </div>
+            <p class="form-section-desc">
+              Data kontak darurat bersifat privat dan hanya digunakan oleh EduKita saat situasi darurat.
+            </p>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label class="form-label" for="prof-em-name">Nama Kontak Darurat</label>
+                <input type="text" class="form-control" id="prof-em-name" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-em-rel">Hubungan</label>
+                <input type="text" class="form-control" id="prof-em-rel" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-em-phone">Nomor Telepon</label>
+                <input type="text" class="form-control" id="prof-em-phone" readonly />
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION J: REKENING BANK (PRIVAT) -->
+          <div class="profile-section-panel form-card" id="sec-rekening" style="display: none;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+              <h3 class="form-section-title" style="margin-bottom: 0;">J. Rekening Bank untuk Pencairan Fee</h3>
+              <span class="status-badge badge-warning">
+                <i data-lucide="lock" style="width: 11px; height: 11px;"></i> Data Privat
+              </span>
+            </div>
+            <p class="form-section-desc">
+              Data rekening bank bersifat privat dan tidak akan pernah ditampilkan kepada siswa.
+            </p>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label class="form-label" for="prof-bank-name">Nama Bank</label>
+                <input type="text" class="form-control" id="prof-bank-name" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-bank-owner">Nama Pemilik Rekening</label>
+                <input type="text" class="form-control" id="prof-bank-owner" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-bank-number">Nomor Rekening</label>
+                <input type="text" class="form-control" id="prof-bank-number" readonly />
+              </div>
+            </div>
+
+            <div id="prof-bank-doc-badge">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================================================================
+             VIEW 5: MENU PENGAJUAN FEE MENGAJAR
+             ================================================================ -->
+        <section class="dashboard-view-panel" id="view-fee">
+          
+          <div class="view-header">
+            <h1 class="view-title">Pengajuan Fee Mengajar</h1>
+            <p class="view-description">
+              Ajukan pencairan fee mengajar Anda melalui WhatsApp dengan menyertakan informasi sesi yang telah diselesaikan.
+            </p>
+          </div>
+
+          <!-- Ringkasan 4 Kartu Metrik Keuangan -->
+          <div class="stat-cards-grid">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper stat-icon-blue">
+                <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i>
+              </div>
+              <div>
+                <div class="stat-value" id="fee-stat-completed-sessions">0 Sesi</div>
+                <div class="stat-label">Total Sesi Mengajar Selesai</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper stat-icon-emerald">
+                <i data-lucide="sparkles" style="width: 20px; height: 20px;"></i>
+              </div>
+              <div>
+                <div class="stat-value" id="fee-stat-claimable" style="color: var(--brand-success);">Rp 0</div>
+                <div class="stat-label">Total Fee Siap Diajukan</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper stat-icon-amber">
+                <i data-lucide="clock" style="width: 20px; height: 20px;"></i>
+              </div>
+              <div>
+                <div class="stat-value" id="fee-stat-pending" style="color: var(--brand-warning);">Rp 0</div>
+                <div class="stat-label">Fee Sedang Diverifikasi</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper stat-icon-indigo">
+                <i data-lucide="credit-card" style="width: 20px; height: 20px;"></i>
+              </div>
+              <div>
+                <div class="stat-value" id="fee-stat-paid">Rp 0</div>
+                <div class="stat-label">Total Fee Telah Dibayarkan</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Pengajuan Fee via WhatsApp -->
+          <div class="form-card">
+            <h3 class="form-section-title">
+              <i data-lucide="wallet" style="width: 20px; height: 20px; color: var(--brand-primary);"></i>
+              Formulir Pengajuan Honorarium Sesi Mengajar
+            </h3>
+            <p class="form-section-desc">
+              Pilih sesi bimbingan yang telah berstatus Disetujui laporannya untuk menyusun pesan WhatsApp resmi ke Admin Keuangan EduKita.
+            </p>
+
+            <!-- Alert Eligibility Check -->
+            <div id="fee-session-eligibility-alert" style="display: none; margin-bottom: 1.25rem;"></div>
+
+            <!-- Pilih Sesi Mengajar -->
+            <div class="form-group" style="background: var(--brand-bg); border: 1px solid var(--brand-border); border-radius: var(--radius-btn); padding: 0.875rem;">
+              <label class="form-label" for="fee-session-select">
+                Pilih Sesi Mengajar Selesai <span class="required-star">*</span>
+              </label>
+              <select class="form-control" id="fee-session-select">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label class="form-label" for="fee-tutor-name">1. Nama Tutor</label>
+                <input type="text" class="form-control" id="fee-tutor-name" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="fee-student-name">2. Nama Siswa</label>
+                <input type="text" class="form-control" id="fee-student-name" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="fee-subject">3. Mata Pelajaran</label>
+                <input type="text" class="form-control" id="fee-subject" readonly />
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label class="form-label" for="fee-session-date">4. Tanggal Sesi Mengajar</label>
+                <input type="text" class="form-control" id="fee-session-date" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="fee-meetings-count">5. Jumlah Pertemuan</label>
+                <input type="text" class="form-control" id="fee-meetings-count" value="1 Sesi" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="fee-amount">6. Nominal Fee Diajukan</label>
+                <input type="text" class="form-control" id="fee-amount" style="font-weight: 800; color: var(--brand-success);" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fee-notes">7. Catatan Tambahan (Opsional)</label>
+              <input type="text" class="form-control" id="fee-notes" placeholder="Catatan bukti transfer atau konfirmasi rekening penerima..." />
+            </div>
+
+            <!-- WhatsApp Message Live Preview Box -->
+            <div class="wa-preview-box" id="fee-wa-message-preview">
+              <div class="wa-preview-title">
+                <i data-lucide="message-square" style="width: 14px; height: 14px; vertical-align: middle;"></i>
+                Pratinjau Format Pesan WhatsApp Resmi
+              </div>
+              <div class="wa-bubble-preview" id="wa-message-text-bubble">
+                <!-- Live format populated by script -->
+              </div>
+              <div style="font-size: 0.6875rem; color: #15623E; margin-top: 0.4rem;">
+                ⚙️ Nomor WhatsApp Admin EduKita: <strong>+62 812-3456-7890</strong> (Terkonfigurasi via <code>EDUKITA_ADMIN_CONFIG.adminWhatsApp</code>).
+              </div>
+            </div>
+
+            <!-- Tombol Utama Pengajuan via WhatsApp -->
+            <div style="margin-top: 1.25rem;">
+              <button type="button" class="btn-whatsapp-claim" id="btn-submit-fee-wa">
+                <i data-lucide="send" style="width: 18px; height: 18px;"></i>
+                <span>Ajukan Fee via WhatsApp</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Riwayat Pengajuan Fee Mengajar -->
+          <div class="dashboard-card" style="margin-top: 1.5rem;">
+            <div class="card-title-row">
+              <div>
+                <h3 class="card-title">Riwayat Pengajuan Fee Mengajar</h3>
+                <div class="card-subtitle">Status pencairan honorarium sesi belajar</div>
+              </div>
+            </div>
+
+            <div class="data-table-container" tabindex="0" role="region" aria-label="Tabel Riwayat Pengajuan Fee">
+              <table class="custom-data-table">
+                <thead>
+                  <tr>
+                    <th>ID Klaim</th>
+                    <th>Tanggal Diajukan</th>
+                    <th>Nama Siswa &amp; Mapel</th>
+                    <th>Pertemuan</th>
+                    <th>Nominal Fee</th>
+                    <th>Status Pencairan</th>
+                    <th>Keterangan / Mutasi</th>
+                  </tr>
+                </thead>
+                <tbody id="fee-history-table-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================================================================
+             VIEW 6: MENU MODUL PEMBELAJARAN
+             ================================================================ -->
+        <section class="dashboard-view-panel" id="view-modul">
+          
+          <div class="view-header">
+            <h1 class="view-title">Modul Pembelajaran</h1>
+            <p class="view-description">
+              Siapkan materi pembelajaran sebelum mengajar agar proses belajar siswa lebih terarah, terstruktur, dan berkualitas.
+            </p>
+          </div>
+
+          <!-- Tabs: Daftar Modul vs Unggah Modul Baru -->
+          <div class="dashboard-tabs-bar">
+            <button type="button" class="dashboard-tab-btn active" id="tab-btn-modul-list">
+              <i data-lucide="folder" style="width: 16px; height: 16px;"></i>
+              <span>Daftar Modul Saya</span>
+              <span class="tab-badge-counter" id="modules-count-badge">0</span>
+            </button>
+            <button type="button" class="dashboard-tab-btn" id="tab-btn-modul-upload">
+              <i data-lucide="upload-cloud" style="width: 16px; height: 16px;"></i>
+              <span>Unggah Modul Baru</span>
+            </button>
+          </div>
+
+          <!-- TAB PANEL 1: DAFTAR MODUL SAYA -->
+          <div id="tab-panel-modul-list">
+            <!-- Toolbar Filter Modul -->
+            <div class="filter-toolbar">
+              <div class="search-input-wrap">
+                <i data-lucide="search" style="width: 18px; height: 18px;"></i>
+                <input type="text" id="modules-search-input" placeholder="Cari nama modul atau topik..." />
+              </div>
+
+              <div class="filter-selects-group">
+                <select class="custom-select-box" id="modules-filter-subject">
+                  <option value="Semua">Semua Mata Pelajaran</option>
+                  <option value="Matematika">Matematika</option>
+                  <option value="Penalaran Kuantitatif">Penalaran Kuantitatif</option>
+                  <option value="Fisika">Fisika</option>
+                  <option value="Kimia">Kimia</option>
+                </select>
+
+                <select class="custom-select-box" id="modules-filter-status">
+                  <option value="Semua">Semua Status Modul</option>
+                  <option value="Siap Digunakan">Siap Digunakan</option>
+                  <option value="Draft">Draft</option>
+                  <option value="Menunggu Review">Menunggu Review</option>
+                  <option value="Perlu Revisi">Perlu Revisi</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="classes-grid" id="modules-cards-container">
+              <!-- Populated dynamically with actions: Lihat, Edit, Download, Hapus -->
+            </div>
+          </div>
+
+          <!-- TAB PANEL 2: FORMULIR UNGGAH MODUL BARU -->
+          <div id="tab-panel-modul-upload" style="display: none;">
+            <form id="tutor-modul-form" class="form-card" onsubmit="return false;">
+              <h3 class="form-section-title">Formulir Persiapan Modul Pembelajaran</h3>
+              <p class="form-section-desc">
+                Lengkapi rencana pelaksanaan pembelajaran (RPP) mandiri sebelum sesi mengajar dimulai.
+              </p>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="modul-name">
+                    Nama Modul <span class="required-star">*</span>
+                  </label>
+                  <input type="text" class="form-control" id="modul-name" placeholder="Contoh: Modul Intensif UTBK: Aljabar & Aturan Rantai" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="modul-subject">
+                    Mata Pelajaran <span class="required-star">*</span>
+                  </label>
+                  <input type="text" class="form-control" id="modul-subject" placeholder="Contoh: Matematika" required />
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label class="form-label" for="modul-target-class">
+                    Nama Siswa / Kelas Tujuan <span class="required-star">*</span>
+                  </label>
+                  <select class="form-control" id="modul-target-class" required>
+                    <!-- Populated dynamically -->
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="modul-level">
+                    Jenjang Pendidikan <span class="required-star">*</span>
+                  </label>
+                  <select class="form-control" id="modul-level">
+                    <option value="SD">SD (Sekolah Dasar)</option>
+                    <option value="SMP">SMP (Sekolah Menengah Pertama)</option>
+                    <option value="SMA Kelas 10">SMA Kelas 10</option>
+                    <option value="SMA Kelas 11">SMA Kelas 11</option>
+                    <option value="SMA Kelas 12" selected>SMA Kelas 12 / UTBK</option>
+                    <option value="Alumni / Gap Year">Alumni / Gap Year</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="modul-date">
+                    Tanggal Penggunaan Modul <span class="required-star">*</span>
+                  </label>
+                  <input type="date" class="form-control" id="modul-date" required />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="modul-topic">
+                    Topik Pembelajaran <span class="required-star">*</span>
+                  </label>
+                  <input type="text" class="form-control" id="modul-topic" placeholder="Contoh: Kalkulus Diferensial & Barisan Bilangan" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="modul-objectives">
+                    Tujuan Pembelajaran <span class="required-star">*</span>
+                  </label>
+                  <input type="text" class="form-control" id="modul-objectives" placeholder="Contoh: Menguasai penalaran turunan fungsi rantai dalam 60 detik" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="modul-desc">Deskripsi Modul</label>
+                <textarea class="form-control" id="modul-desc" rows="2" placeholder="Gambaran umum isi modul dan sasaran kompetensi siswa..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="modul-materials">Materi Pembelajaran (Peta Konsep &amp; Sub-materi)</label>
+                <textarea class="form-control" id="modul-materials" rows="3" placeholder="1. Konsep Laju Perubahan&#10;2. Teorema Perkalian & Pembagian&#10;3. Chain Rule"></textarea>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="modul-method">Metode Pembelajaran</label>
+                  <input type="text" class="form-control" id="modul-method" placeholder="Contoh: Socratic Method, Problem-Based Learning" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="modul-media">Media Pembelajaran</label>
+                  <input type="text" class="form-control" id="modul-media" placeholder="Contoh: iPad Whiteboard, GeoGebra 3D, Slide PDF" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="modul-activities">Aktivitas atau Latihan Siswa</label>
+                  <textarea class="form-control" id="modul-activities" rows="2" placeholder="5 soal drill bertahap dari level mudah hingga HOTS..."></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="modul-eval">Evaluasi Pembelajaran</label>
+                  <textarea class="form-control" id="modul-eval" rows="2" placeholder="Mini quiz 10 menit di akhir sesi dengan rubrik penalaran..."></textarea>
+                </div>
+              </div>
+
+              <!-- Upload File Modul (PDF, DOC, DOCX, PPT, PPTX) -->
+              <div class="form-group">
+                <label class="form-label">
+                  Upload Berkas Modul Pembelajaran (PDF, DOC, DOCX, PPT, PPTX) <span class="required-star">*</span>
+                </label>
+                
+                <div class="document-dropzone" id="modul-file-dropzone">
+                  <input type="file" id="modul-file-input" style="display: none;" accept=".pdf,.doc,.docx,.ppt,.pptx" />
+                  <i data-lucide="file-up" style="width: 32px; height: 32px; color: var(--brand-primary); margin: 0 auto 0.4rem auto;"></i>
+                  <div style="font-size: 0.875rem; font-weight: 700; color: var(--brand-navy);">
+                    Klik untuk memilih berkas atau seret file ke sini
+                  </div>
+                  <div style="font-size: 0.6875rem; color: var(--brand-text-secondary); margin-top: 0.2rem;">
+                    Mendukung format PDF, Word (DOC/DOCX), PowerPoint (PPT/PPTX). Maksimal 15 MB.
+                  </div>
+                  <div class="document-attached-badge" id="modul-attached-file-badge" style="display: none;"></div>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="form-actions-bar">
+                <button type="button" class="btn btn-secondary" id="btn-modul-save-draft">
+                  Simpan sebagai Draft
+                </button>
+                <button type="submit" class="btn btn-primary" id="btn-modul-publish">
+                  <i data-lucide="check" style="width: 15px; height: 15px;"></i> Terbitkan Modul
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </section>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================================================
+       INTERACTIVE MODALS
+       ==================================================================== -->
+
+  <!-- Modal 1: Detail Kelas & Silabus Terhubung -->
+  <div class="modal-backdrop" id="modal-class-detail" role="dialog" aria-modal="true">
+    <div class="modal-sheet modal-lg">
+      <div class="modal-sheet-header">
+        <h3 class="modal-sheet-title">Rincian Informasi Kelas</h3>
+        <button type="button" class="modal-sheet-close" aria-label="Tutup"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-sheet-body" id="class-detail-modal-body"></div>
+      <div class="modal-sheet-footer">
+        <button type="button" class="btn btn-secondary" data-modal-close>Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Agenda Jadwal Kelas -->
+  <div class="modal-backdrop" id="modal-class-schedule" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-sheet-header">
+        <h3 class="modal-sheet-title">Agenda Pertemuan Sesi</h3>
+        <button type="button" class="modal-sheet-close" aria-label="Tutup"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-sheet-body" id="class-schedule-modal-body"></div>
+      <div class="modal-sheet-footer">
+        <button type="button" class="btn btn-secondary" data-modal-close>Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Detail Laporan Mengajar & Foto Absensi -->
+  <div class="modal-backdrop" id="modal-report-detail" role="dialog" aria-modal="true">
+    <div class="modal-sheet modal-lg">
+      <div class="modal-sheet-header">
+        <h3 class="modal-sheet-title">Detail Laporan Mengajar Terverifikasi</h3>
+        <button type="button" class="modal-sheet-close" aria-label="Tutup"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-sheet-body" id="report-detail-modal-body"></div>
+      <div class="modal-sheet-footer">
+        <button type="button" class="btn btn-secondary" data-modal-close>Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Pratinjau Profil Publik (Siswa Perspective) -->
+  <div class="modal-backdrop" id="modal-public-profile" role="dialog" aria-modal="true">
+    <div class="modal-sheet modal-lg">
+      <div class="modal-sheet-header">
+        <h3 class="modal-sheet-title">Pratinjau Profil Pengajar (Tampilan Siswa)</h3>
+        <button type="button" class="modal-sheet-close" aria-label="Tutup"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-sheet-body" id="public-profile-modal-body"></div>
+      <div class="modal-sheet-footer">
+        <button type="button" class="btn btn-secondary" data-modal-close>Tutup Pratinjau</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Detail Modul Pembelajaran -->
+  <div class="modal-backdrop" id="modal-module-detail" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-sheet-header">
+        <h3 class="modal-sheet-title">Detail Modul Pembelajaran</h3>
+        <button type="button" class="modal-sheet-close" aria-label="Tutup"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-sheet-body" id="module-detail-modal-body"></div>
+      <div class="modal-sheet-footer">
+        <button type="button" class="btn btn-secondary" data-modal-close>Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Peluang Mengajar (131 Peluang Aktif) -->
+  <div class="modal-backdrop" id="modal-opportunities" role="dialog" aria-modal="true">
+    <div class="modal-sheet modal-lg">
+      <div class="modal-sheet-header">
+        <h3 class="modal-sheet-title">Peluang Mengajar Aktif EduKita</h3>
+        <button type="button" class="modal-sheet-close" aria-label="Tutup"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-sheet-body" id="opportunities-modal-body"></div>
+      <div class="modal-sheet-footer">
+        <button type="button" class="btn btn-secondary" data-modal-close>Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 7: Penawaran Mengajar Masuk -->
+  <div class="modal-backdrop" id="modal-offers" role="dialog" aria-modal="true">
+    <div class="modal-sheet modal-lg">
+      <div class="modal-sheet-header">
+        <h3 class="modal-sheet-title">Penawaran Sesi Belajar Masuk</h3>
+        <button type="button" class="modal-sheet-close" aria-label="Tutup"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-sheet-body" id="offers-modal-body"></div>
+      <div class="modal-sheet-footer">
+        <button type="button" class="btn btn-secondary" data-modal-close>Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 8: Kamera Langsung (Dokumentasi Mengajar & Foto Profil) -->
+  <div class="modal-backdrop" id="modal-camera-capture" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-sheet-header">
+        <h3 class="modal-sheet-title" id="camera-modal-title">Ambil Foto dari Kamera</h3>
+        <button type="button" class="modal-sheet-close" id="btn-close-camera-modal" aria-label="Tutup Kamera"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-sheet-body">
+        <div class="camera-preview-frame">
+          <video id="camera-live-video" autoplay playsinline muted></video>
+        </div>
+        <canvas id="camera-capture-canvas" style="display: none;"></canvas>
+        <p style="font-size: 0.75rem; color: var(--brand-text-secondary); text-align: center;" id="camera-status-hint">
+          Arahkan kamera dengan pencahayaan yang cukup, lalu tekan tombol Ambil Foto.
+        </p>
+      </div>
+      <div class="modal-sheet-footer" style="justify-content: space-between; flex-wrap: wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-switch-camera-facing">
+          <i data-lucide="refresh-cw" style="width: 14px; height: 14px;"></i> Balik Kamera
+        </button>
+        <div style="display: flex; gap: 0.5rem;">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-camera-modal">Batal</button>
+          <button type="button" class="btn btn-primary" id="btn-snap-camera-photo">
+            <i data-lucide="camera" style="width: 15px; height: 15px;"></i> Ambil Foto
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../script.js"></script>
+  <script src="dashboard-tutor.js"></script>
+</body>
+</html>

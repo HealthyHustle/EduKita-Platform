@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dashboard Siswa EduKita - Kelola jadwal belajar, respon pengajuan tutor, riwayat tagihan pembayaran, modul pembelajaran, dan kelengkapan identitas akun." />
+  <meta name="theme-color" content="#0284c7" />
+  <title>Dashboard Siswa - EduKita</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+
+  <!-- Dedicated Student Dashboard Topbar (Separated from Public Catalog Pages) -->
+  <header class="student-topbar">
+    <div class="student-topbar-inner">
+      <div class="student-topbar-left">
+        <button type="button" class="student-mobile-menu-btn" id="btn-student-mobile-menu" aria-label="Buka Menu Dashboard">
+          <i data-lucide="menu" style="width: 20px; height: 20px;"></i>
+        </button>
+
+        <a href="../index.html" class="brand-logo" aria-label="Kembali ke Beranda EduKita" title="Kembali ke Beranda EduKita">
+          <div class="brand-icon-box">
+            <img src="../assets/images/LOGO.png" alt="Logo EduKita" class="brand-logo-img" />
+          </div>
+          <span>Edu<span>Kita</span></span>
+        </a>
+
+        <a href="../index.html" class="btn btn-secondary btn-sm" style="min-height: 40px;">
+          <i data-lucide="home" style="width: 15px; height: 15px;"></i>
+          <span>Beranda</span>
+        </a>
+      </div>
+
+      <div class="student-topbar-right">
+        <a href="cari-tutor.html" class="btn btn-outline-primary btn-sm" style="min-height: 40px;">
+          <i data-lucide="search" style="width: 15px; height: 15px;"></i>
+          <span>Cari Tutor</span>
+        </a>
+
+        <!-- Notification Bell -->
+        <div class="notif-bell-wrap">
+          <button type="button" class="notif-bell-btn" id="btn-student-notif" aria-label="Notifikasi Siswa" aria-expanded="false" aria-controls="student-notif-dropdown">
+            <i data-lucide="bell" style="width: 19px; height: 19px;"></i>
+            <span class="notif-bell-badge" id="student-notif-badge">0</span>
+          </button>
+
+          <div class="notif-dropdown-panel" id="student-notif-dropdown" role="region" aria-label="Daftar Notifikasi">
+            <div class="notif-dropdown-header">
+              <strong style="font-size: 0.875rem; color: var(--navy-900);">Notifikasi Terbaru</strong>
+              <button type="button" id="btn-student-notif-read-all" style="background: none; border: none; color: var(--primary-600); font-size: 0.75rem; font-weight: 700; cursor: pointer;">
+                Tandai dibaca
+              </button>
+            </div>
+            <div class="notif-dropdown-list" id="student-notif-list">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Shortcut -->
+        <button type="button" class="user-menu-pill" onclick="StudentDashboard.switchTab('profil')" title="Profil &amp; Lengkapi Akun" style="min-height: 42px;">
+          <img src="" alt="Foto Profil Siswa" class="user-avatar-img" id="student-topbar-avatar" />
+          <div class="user-meta-text">
+            <span class="user-meta-name" id="student-topbar-name">Peserta</span>
+            <span class="user-meta-role">Siswa / Wali</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="student-sidebar-overlay" id="student-sidebar-overlay" aria-hidden="true"></div>
+
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="student-sidebar" aria-label="Menu Dashboard Siswa">
+      <!-- Student Identity Box -->
+      <div class="student-sidebar-profile">
+        <img src="" alt="Foto Profil Siswa" class="student-sidebar-avatar" id="student-sidebar-avatar" />
+        <div style="min-width: 0;">
+          <div style="font-size: 0.9375rem; font-weight: 800; color: var(--navy-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="student-sidebar-name">
+            Peserta EduKita
+          </div>
+          <div style="font-size: 0.75rem; font-weight: 700;" id="student-sidebar-status">
+            Perlu Lengkapi Identitas
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.75rem; padding: 0 0.5rem;">
+        <span style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Menu Belajar</span>
+      </div>
+
+      <nav class="dashboard-nav-list">
+        <button type="button" class="dashboard-nav-item student-tab-btn active" data-tab="jadwal">
+          <span class="dashboard-nav-item-label">
+            <i data-lucide="calendar" style="width: 18px; height: 18px;"></i>
+            <span>Ringkasan &amp; Jadwal</span>
+          </span>
+        </button>
+
+        <button type="button" class="dashboard-nav-item student-tab-btn" data-tab="penawaran-tutor">
+          <span class="dashboard-nav-item-label">
+            <i data-lucide="user-plus" style="width: 18px; height: 18px;"></i>
+            <span>Tutor Mengajukan Diri</span>
+          </span>
+          <span class="nav-count-badge" id="badge-student-offers" style="display: none;">0</span>
+        </button>
+
+        <button type="button" class="dashboard-nav-item student-tab-btn" data-tab="tagihan">
+          <span class="dashboard-nav-item-label">
+            <i data-lucide="credit-card" style="width: 18px; height: 18px;"></i>
+            <span>Riwayat Tagihan</span>
+          </span>
+          <span class="nav-count-badge badge-amber" id="badge-student-invoices" style="display: none;">0</span>
+        </button>
+
+        <button type="button" class="dashboard-nav-item student-tab-btn" data-tab="modul">
+          <span class="dashboard-nav-item-label">
+            <i data-lucide="book-open" style="width: 18px; height: 18px;"></i>
+            <span>Modul Pembelajaran</span>
+          </span>
+        </button>
+
+        <button type="button" class="dashboard-nav-item student-tab-btn" data-tab="profil">
+          <span class="dashboard-nav-item-label">
+            <i data-lucide="shield-check" style="width: 18px; height: 18px;"></i>
+            <span>Profil &amp; Lengkapi Akun</span>
+          </span>
+          <span class="nav-count-badge badge-amber" id="badge-student-profile" style="display: none;">!</span>
+        </button>
+      </nav>
+
+      <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 0.45rem;">
+        <a href="cari-tutor.html" class="dashboard-nav-item" style="text-decoration: none;">
+          <span class="dashboard-nav-item-label">
+            <i data-lucide="search" style="width: 18px; height: 18px; color: var(--primary-600);"></i>
+            <span>Cari Tutor Baru</span>
+          </span>
+        </a>
+        <a href="../index.html" class="dashboard-nav-item" style="text-decoration: none;">
+          <span class="dashboard-nav-item-label">
+            <i data-lucide="home" style="width: 18px; height: 18px; color: var(--navy-600);"></i>
+            <span>Kembali ke Beranda</span>
+          </span>
+        </a>
+        <button type="button" class="dashboard-nav-item" id="btn-student-logout" style="color: #dc2626;">
+          <span class="dashboard-nav-item-label">
+            <i data-lucide="log-out" style="width: 18px; height: 18px;"></i>
+            <span>Keluar Akun</span>
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-main">
+
+      <!-- ================================================================
+           PANEL 1: RINGKASAN & JADWAL SESI
+           ================================================================ -->
+      <section class="student-view-panel active" id="student-panel-jadwal">
+
+        <!-- Onboarding Alert Banner (Tampil jika akun belum melengkapi KTP/KTM & Foto Diri) -->
+        <div class="onboarding-alert-card" id="student-onboarding-banner" style="display: none;">
+          <div style="display: flex; align-items: flex-start; gap: 0.875rem;">
+            <div style="width: 42px; height: 42px; border-radius: 12px; background: #f59e0b; color: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i data-lucide="user-check" style="width: 22px; height: 22px;"></i>
+            </div>
+            <div>
+              <h3 style="font-size: 1rem; font-weight: 800; color: #78350f; margin-bottom: 0.2rem;">
+                Lengkapi Akun Anda Terlebih Dahulu
+              </h3>
+              <p style="font-size: 0.875rem; color: #92400e; line-height: 1.45;">
+                Silakan unggah <strong>foto kartu identitas</strong> (KTP / KTM / Kartu Pelajar / lainnya) serta <strong>foto diri sendiri</strong> untuk memverifikasi akun peserta EduKita.
+              </p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="StudentDashboard.switchTab('profil')">
+            Lengkapi Identitas &amp; Foto Diri →
+          </button>
+        </div>
+
+        <!-- Quick Notification Banner: Tutor Mengajukan Diri -->
+        <div class="student-info-banner" id="student-offers-alert-banner" style="display: none;">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <i data-lucide="user-plus" style="width: 22px; height: 22px; color: var(--primary-600); flex-shrink: 0;"></i>
+            <div style="font-size: 0.875rem; color: var(--navy-800);" id="student-offers-alert-text"></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="StudentDashboard.switchTab('penawaran-tutor')">
+            Lihat Tutor Mengajukan Diri
+          </button>
+        </div>
+
+        <!-- Quick Notification Banner: Tagihan Menunggu Pembayaran -->
+        <div class="student-info-banner" id="student-payment-alert-banner" style="display: none; background: #fef3c7; border-color: #fde68a;">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <i data-lucide="credit-card" style="width: 22px; height: 22px; color: #d97706; flex-shrink: 0;"></i>
+            <div style="font-size: 0.875rem; color: #78350f;" id="student-payment-alert-text"></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="StudentDashboard.switchTab('tagihan')">
+            Selesaikan Pembayaran
+          </button>
+        </div>
+
+        <!-- Welcome Banner -->
+        <div class="dashboard-banner">
+          <div>
+            <span style="font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.9;">Portal Siswa EduKita</span>
+            <h1 style="font-size: 1.85rem; font-weight: 800; margin: 0.25rem 0 0.5rem 0;">
+              Halo, <span id="student-user-name">Peserta EduKita</span>! 👋
+            </h1>
+            <p style="font-size: 0.9375rem; opacity: 0.92; max-width: 520px;">
+              Pantau pengajuan sesi, respon tutor yang mengajukan diri, selesaikan pembayaran, dan akses modul pembelajaran Anda dari satu tempat.
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <a href="cari-tutor.html" class="btn btn-secondary" style="color: var(--primary-700); font-weight: 700;">
+              <i data-lucide="plus" style="width: 18px; height: 18px;"></i> Cari &amp; Ajukan Tutor
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Metrics (Default 0 untuk Akun Baru) -->
+        <div class="dashboard-metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon">
+              <i data-lucide="calendar-check" style="width: 24px; height: 24px;"></i>
+            </div>
+            <div>
+              <div class="metric-value" id="metric-student-upcoming">0</div>
+              <div class="metric-title">Sesi Aktif / Berjalan</div>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon" style="background: var(--accent-green-light); color: var(--accent-green);">
+              <i data-lucide="check-circle" style="width: 24px; height: 24px;"></i>
+            </div>
+            <div>
+              <div class="metric-value" id="metric-student-total-sessions">0</div>
+              <div class="metric-title">Total Pengajuan Sesi</div>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon" style="background: var(--accent-gold-light); color: var(--accent-gold);">
+              <i data-lucide="award" style="width: 24px; height: 24px;"></i>
+            </div>
+            <div>
+              <div class="metric-value" id="metric-student-snbt-score">0</div>
+              <div class="metric-title">Skor Prediksi SNBT Terakhir</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sessions List -->
+        <div class="student-section-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+            <div>
+              <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--navy-900);">Agenda &amp; Status Sesi Bimbingan</h2>
+              <p style="font-size: 0.8125rem; color: var(--text-muted);">Tersinkronisasi langsung dengan akun tutor terkait (Persetujuan → Pembayaran → Penerimaan Kelas).</p>
+            </div>
+            <a href="cari-tutor.html" class="btn btn-outline-primary btn-sm">Cari Tutor Lain</a>
+          </div>
+
+          <div id="student-bookings-list">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================
+           PANEL 2: TUTOR MENGAJUKAN DIRI
+           ================================================================ -->
+      <section class="student-view-panel" id="student-panel-penawaran-tutor">
+        <div class="student-section-card">
+          <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.35rem;">
+            Tutor yang Mengajukan Diri Kepada Anda
+          </h2>
+          <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1rem;">
+            Alur bimbingan dari pengajuan diri tutor: <strong>1. Tutor Ajukan Diri</strong> → <strong>2. Persetujuan Anda</strong> → <strong>3. Selesaikan Pembayaran</strong> → <strong>4. Tutor Menerima Anda ke Kelas Aktif</strong>.
+          </p>
+
+          <!-- Form Publikasi Kebutuhan Belajar Siswa -->
+          <form id="student-learning-request-form" style="background: var(--navy-50); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1.5rem;">
+            <h3 style="font-size: 0.9375rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.75rem;">
+              Perbarui Kebutuhan Belajar Anda (Agar Ditemukan Tutor)
+            </h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="req-learn-subject" class="form-label">Mata Pelajaran Dibutuhkan</label>
+                <select id="req-learn-subject" name="req_subject" class="form-control">
+                  <option value="Matematika SNBT">Matematika SNBT</option>
+                  <option value="Matematika">Matematika (SD/SMP/SMA)</option>
+                  <option value="Fisika">Fisika</option>
+                  <option value="Kimia">Kimia</option>
+                  <option value="Biologi">Biologi</option>
+                  <option value="Bahasa Inggris">Bahasa Inggris</option>
+                  <option value="Coding / Informatika">Coding / Informatika</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="req-learn-level" class="form-label">Jenjang Pendidikan</label>
+                <input type="text" id="req-learn-level" name="req_level" class="form-control" placeholder="Cth: SMA Kelas 12 / SMP Kelas 9" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="req-learn-schedule" class="form-label">Jadwal yang Diinginkan</label>
+                <input type="text" id="req-learn-schedule" name="req_schedule" class="form-control" placeholder="Cth: Senin &amp; Kamis Sore (16:00 WIB)" />
+              </div>
+              <div class="form-group">
+                <label for="req-learn-notes" class="form-label">Target Belajar</label>
+                <input type="text" id="req-learn-notes" name="req_notes" class="form-control" placeholder="Cth: Persiapan UTBK atau PTS" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-secondary btn-sm">Simpan Kebutuhan Belajar</button>
+          </form>
+
+          <div id="student-tutor-offers-list">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PANEL 3: RIWAYAT TAGIHAN & PEMBAYARAN
+           ================================================================ -->
+      <section class="student-view-panel" id="student-panel-tagihan">
+        <div class="dashboard-metrics-grid" style="margin-bottom: 1.5rem;">
+          <div class="metric-card">
+            <div class="metric-icon" style="background: #fef3c7; color: #d97706;">
+              <i data-lucide="clock" style="width: 24px; height: 24px;"></i>
+            </div>
+            <div>
+              <div class="metric-value" id="invoice-stat-unpaid">0</div>
+              <div class="metric-title">Belum Dibayar / Menunggu</div>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon" style="background: var(--accent-green-light); color: var(--accent-green);">
+              <i data-lucide="check-circle-2" style="width: 24px; height: 24px;"></i>
+            </div>
+            <div>
+              <div class="metric-value" id="invoice-stat-paid">0</div>
+              <div class="metric-title">Pembayaran Lunas</div>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon">
+              <i data-lucide="receipt" style="width: 24px; height: 24px;"></i>
+            </div>
+            <div>
+              <div class="metric-value" id="invoice-stat-total">0</div>
+              <div class="metric-title">Total Riwayat Tagihan</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="student-section-card">
+          <div style="margin-bottom: 1.25rem;">
+            <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--navy-900);">Riwayat Tagihan &amp; Pembayaran Sesi</h2>
+            <p style="font-size: 0.875rem; color: var(--text-muted);">
+              Setiap pengajuan sesi belajar atau persetujuan pengajuan diri tutor akan tercatat di sini beserta tombol lanjut ke proses pembayaran.
+            </p>
+          </div>
+          <div id="student-invoices-list">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PANEL 4: MODUL PEMBELAJARAN
+           ================================================================ -->
+      <section class="student-view-panel" id="student-panel-modul">
+        <div class="student-section-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+            <div>
+              <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--navy-900);">Modul Pembelajaran &amp; Bank Soal</h2>
+              <p style="font-size: 0.875rem; color: var(--text-muted);">Akses dan unduh modul materi pembelajaran yang disiapkan oleh tutor serta panduan belajar EduKita.</p>
+            </div>
+            <div>
+              <label for="student-modul-filter-subject" class="visually-hidden">Filter Mata Pelajaran</label>
+              <select id="student-modul-filter-subject" class="form-control" style="min-width: 200px;">
+                <option value="Semua">Semua Mata Pelajaran</option>
+                <option value="Matematika">Matematika</option>
+                <option value="Bahasa Inggris">Bahasa Inggris</option>
+                <option value="Fisika">Fisika</option>
+                <option value="Kimia">Kimia</option>
+                <option value="Biologi">Biologi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="student-modules-grid" id="student-modules-list">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PANEL 5: PROFIL & LENGKAPI AKUN (IDENTITAS + FOTO DIRI)
+           ================================================================ -->
+      <section class="student-view-panel" id="student-panel-profil">
+        <div class="student-section-card">
+          <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.35rem;">
+            Profil &amp; Lengkapi Identitas Akun
+          </h2>
+          <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+            Lengkapi data diri, unggah foto kartu identitas resmi (KTP, KTM, Kartu Pelajar, atau lainnya), serta foto diri Anda untuk keamanan transaksi dan sesi bimbingan.
+          </p>
+
+          <form id="student-profile-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="student-prof-name" class="form-label">Nama Lengkap Siswa / Wali <span class="required">*</span></label>
+                <input type="text" id="student-prof-name" name="name" class="form-control" autocomplete="name" required />
+              </div>
+              <div class="form-group">
+                <label for="student-prof-email" class="form-label">Alamat Email</label>
+                <input type="email" id="student-prof-email" name="email" class="form-control" autocomplete="email" readonly />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="student-prof-phone" class="form-label">Nomor WhatsApp Aktif <span class="required">*</span></label>
+                <input type="tel" id="student-prof-phone" name="phone" class="form-control" autocomplete="tel" placeholder="08123456789" required />
+              </div>
+              <div class="form-group">
+                <label for="student-prof-level" class="form-label">Jenjang Pendidikan</label>
+                <select id="student-prof-level" name="level" class="form-control">
+                  <option value="">-- Pilih Jenjang --</option>
+                  <option value="SD">SD / Sederajat</option>
+                  <option value="SMP">SMP / Sederajat</option>
+                  <option value="SMA">SMA / SMK / Sederajat</option>
+                  <option value="UTBK/Gap Year">Persiapan UTBK / Gap Year</option>
+                  <option value="Kuliah/Umum">Mahasiswa / Umum</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="student-prof-school" class="form-label">Nama Sekolah / Perguruan Tinggi</label>
+                <input type="text" id="student-prof-school" name="school" class="form-control" placeholder="Cth: SMAN 3 Bandung" />
+              </div>
+              <div class="form-group">
+                <label for="student-prof-city" class="form-label">Kota / Kabupaten Domisili</label>
+                <input type="text" id="student-prof-city" name="city" class="form-control" placeholder="Cth: Kota Bandung" />
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 0.75rem;">
+              <label for="student-id-type" class="form-label">Jenis Kartu Identitas yang Diunggah <span class="required">*</span></label>
+              <select id="student-id-type" name="identity_type" class="form-control" required>
+                <option value="">-- Pilih Jenis Identitas --</option>
+                <option value="KTP">KTP (Kartu Tanda Penduduk)</option>
+                <option value="KTM">KTM (Kartu Tanda Mahasiswa)</option>
+                <option value="Kartu Pelajar">Kartu Pelajar / Kartu Siswa</option>
+                <option value="Identitas Lainnya">Dokumen Identitas Resmi Lainnya (KK / Paspor / SIM)</option>
+              </select>
+            </div>
+
+            <!-- Dual Upload: Identity Document + Personal Selfie Photo -->
+            <div class="identity-upload-grid">
+              <!-- Card 1: Foto Kartu Identitas -->
+              <div class="doc-upload-card">
+                <i data-lucide="id-card" style="width: 32px; height: 32px; color: var(--primary-600);"></i>
+                <div style="font-weight: 800; font-size: 0.9375rem; color: var(--navy-900);">
+                  1. Foto Identitas (KTP/KTM/Kartu Pelajar) <span class="required">*</span>
+                </div>
+                <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.4;">
+                  Pastikan nama dan foto pada kartu identitas terlihat jelas. Format JPG/PNG maks 5 MB.
+                </p>
+                <img src="" alt="Pratinjau Foto Identitas" class="doc-upload-preview" id="student-id-photo-preview" />
+                <input type="file" id="student-id-photo-input" class="visually-hidden" accept="image/jpeg,image/png,image/jpg" />
+                <input type="file" id="student-id-photo-camera" class="visually-hidden" accept="image/*" capture="environment" />
+                <div class="doc-upload-actions">
+                  <label for="student-id-photo-camera" class="btn btn-outline-primary btn-sm" style="cursor: pointer; min-height: 44px;">
+                    <i data-lucide="camera" style="width: 15px; height: 15px;"></i> Kamera
+                  </label>
+                  <label for="student-id-photo-input" class="btn btn-secondary btn-sm" style="cursor: pointer; min-height: 44px;">
+                    <i data-lucide="upload" style="width: 15px; height: 15px;"></i> Pilih File
+                  </label>
+                </div>
+              </div>
+
+              <!-- Card 2: Foto Diri Sendiri -->
+              <div class="doc-upload-card">
+                <i data-lucide="user-circle" style="width: 32px; height: 32px; color: var(--primary-600);"></i>
+                <div style="font-weight: 800; font-size: 0.9375rem; color: var(--navy-900);">
+                  2. Upload Foto Diri Sendiri <span class="required">*</span>
+                </div>
+                <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.4;">
+                  Unggah foto wajah terbaru yang jelas sebagai foto profil dan verifikasi akun Anda.
+                </p>
+                <img src="" alt="Pratinjau Foto Diri" class="doc-upload-preview" id="student-selfie-photo-preview" />
+                <input type="file" id="student-selfie-photo-input" class="visually-hidden" accept="image/jpeg,image/png,image/jpg" />
+                <input type="file" id="student-selfie-photo-camera" class="visually-hidden" accept="image/*" capture="user" />
+                <div class="doc-upload-actions">
+                  <label for="student-selfie-photo-camera" class="btn btn-outline-primary btn-sm" style="cursor: pointer; min-height: 44px;">
+                    <i data-lucide="camera" style="width: 15px; height: 15px;"></i> Kamera
+                  </label>
+                  <label for="student-selfie-photo-input" class="btn btn-secondary btn-sm" style="cursor: pointer; min-height: 44px;">
+                    <i data-lucide="upload" style="width: 15px; height: 15px;"></i> Pilih File
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end; gap: 0.75rem; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary btn-lg">
+                <i data-lucide="check-circle" style="width: 18px; height: 18px;"></i> Simpan &amp; Lengkapi Akun
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ================================================================
+       MODAL PEMBAYARAN SISWA
+       ================================================================ -->
+  <div class="edukita-modal" id="student-payment-modal" role="dialog" aria-modal="true" aria-labelledby="pay-modal-title">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="pay-modal-title">Selesaikan Pembayaran Sesi Belajar</h3>
+          <p style="font-size: 0.8125rem; color: var(--text-muted); margin-top: 0.2rem;">
+            Invoice: <strong id="pay-modal-invoice">INV-EDU</strong>
+          </p>
+        </div>
+        <button type="button" class="modal-close-btn" id="btn-close-payment-modal" aria-label="Tutup">
+          <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div style="background: var(--navy-50); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem; margin-bottom: 1.25rem;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: 0.35rem;">
+            <span style="color: var(--text-muted);">Tutor Pengajar:</span>
+            <strong id="pay-modal-tutor">-</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: 0.35rem;">
+            <span style="color: var(--text-muted);">Materi &amp; Tanggal:</span>
+            <strong id="pay-modal-subject">-</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 1rem; padding-top: 0.5rem; border-top: 1px solid var(--border-color); margin-top: 0.5rem;">
+            <span style="font-weight: 700; color: var(--navy-900);">Total Pembayaran:</span>
+            <strong id="pay-modal-amount" style="color: var(--primary-700);">Rp 0</strong>
+          </div>
+        </div>
+
+        <fieldset style="border: none; padding: 0; margin: 0;">
+          <legend style="font-size: 0.875rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.75rem;">Pilih Metode Pembayaran</legend>
+          <div style="display: flex; flex-direction: column; gap: 0.625rem;">
+            <label style="display: flex; align-items: center; gap: 0.75rem; padding: 0.875rem 1rem; border: 1px solid var(--border-color); border-radius: 10px; cursor: pointer; min-height: 48px;">
+              <input type="radio" name="student_payment_method" value="BCA - No. Rek 090000" checked style="accent-color: var(--primary-600);" />
+              <span><strong>BCA : No. Rek. 090000</strong> (Transfer Bank BCA)</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.75rem; padding: 0.875rem 1rem; border: 1px solid var(--border-color); border-radius: 10px; cursor: pointer; min-height: 48px;">
+              <input type="radio" name="student_payment_method" value="QRIS EduKita" style="accent-color: var(--primary-600);" />
+              <span><strong>QRIS</strong> (Scan Gambar Kode QRIS EduKita)</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Detail Pembayaran BCA -->
+        <div class="pay-method-detail-box" id="pay-detail-bca">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <div>
+              <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Transfer Rekening Bank BCA</div>
+              <div style="font-size: 1.125rem; font-weight: 800; color: var(--navy-900); margin-top: 0.2rem;">
+                NO REK. 090000
+              </div>
+              <div style="font-size: 0.8125rem; color: var(--navy-700);">a.n. <strong>EduKita Indonesia</strong></div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-bca-rek" style="min-height: 44px;">
+              <i data-lucide="copy" style="width: 15px; height: 15px;"></i> Salin No. Rek
+            </button>
+          </div>
+        </div>
+
+        <!-- Detail Pembayaran QRIS + Button Gambar QRIS -->
+        <div class="pay-method-detail-box" id="pay-detail-qris" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <div>
+              <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Pembayaran Instan QRIS</div>
+              <div style="font-size: 0.875rem; font-weight: 700; color: var(--navy-900); margin-top: 0.15rem;">
+                Merchant: EduKita Indonesia
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-toggle-qris-img" aria-expanded="false" aria-controls="qris-image-box" style="min-height: 44px;">
+              <i data-lucide="qr-code" style="width: 16px; height: 16px;"></i> Lihat Gambar QRIS
+            </button>
+          </div>
+
+          <div class="qris-card-frame" id="qris-image-box">
+            <div style="font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; color: var(--navy-900);">QRIS • EDUKITA INDONESIA</div>
+            <svg width="200" height="200" viewBox="0 0 210 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gambar Kode QRIS EduKita" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px;">
+              <rect width="210" height="210" fill="#ffffff"/>
+              <!-- Top-left finder -->
+              <rect x="10" y="10" width="56" height="56" rx="4" fill="#000000"/>
+              <rect x="18" y="18" width="40" height="40" rx="2" fill="#ffffff"/>
+              <rect x="26" y="26" width="24" height="24" rx="2" fill="#000000"/>
+              <!-- Top-right finder -->
+              <rect x="144" y="10" width="56" height="56" rx="4" fill="#000000"/>
+              <rect x="152" y="18" width="40" height="40" rx="2" fill="#ffffff"/>
+              <rect x="160" y="26" width="24" height="24" rx="2" fill="#000000"/>
+              <!-- Bottom-left finder -->
+              <rect x="10" y="144" width="56" height="56" rx="4" fill="#000000"/>
+              <rect x="18" y="152" width="40" height="40" rx="2" fill="#ffffff"/>
+              <rect x="26" y="160" width="24" height="24" rx="2" fill="#000000"/>
+              <!-- Data modules -->
+              <rect x="78" y="12" width="10" height="10" fill="#000000"/><rect x="98" y="12" width="12" height="10" fill="#000000"/><rect x="122" y="12" width="10" height="10" fill="#000000"/>
+              <rect x="78" y="30" width="16" height="10" fill="#000000"/><rect x="106" y="30" width="10" height="16" fill="#000000"/><rect x="124" y="34" width="10" height="10" fill="#000000"/>
+              <rect x="82" y="52" width="12" height="10" fill="#000000"/><rect x="112" y="52" width="18" height="10" fill="#000000"/>
+              <rect x="14" y="78" width="14" height="10" fill="#000000"/><rect x="38" y="78" width="12" height="14" fill="#000000"/><rect x="60" y="78" width="10" height="10" fill="#000000"/>
+              <rect x="80" y="78" width="18" height="18" fill="#000000"/><rect x="108" y="78" width="14" height="10" fill="#000000"/><rect x="132" y="78" width="14" height="14" fill="#000000"/>
+              <rect x="158" y="78" width="12" height="10" fill="#000000"/><rect x="182" y="78" width="14" height="14" fill="#000000"/>
+              <rect x="14" y="102" width="10" height="16" fill="#000000"/><rect x="36" y="104" width="16" height="10" fill="#000000"/><rect x="62" y="104" width="14" height="14" fill="#000000"/>
+              <rect x="88" y="106" width="12" height="12" fill="#000000"/><rect x="114" y="100" width="12" height="18" fill="#000000"/><rect x="144" y="104" width="16" height="12" fill="#000000"/>
+              <rect x="172" y="102" width="12" height="16" fill="#000000"/>
+              <rect x="14" y="126" width="18" height="10" fill="#000000"/><rect x="44" y="124" width="12" height="12" fill="#000000"/><rect x="78" y="126" width="16" height="10" fill="#000000"/>
+              <rect x="104" y="128" width="18" height="10" fill="#000000"/><rect x="136" y="126" width="14" height="14" fill="#000000"/><rect x="166" y="128" width="24" height="10" fill="#000000"/>
+              <rect x="80" y="146" width="12" height="14" fill="#000000"/><rect x="104" y="146" width="14" height="12" fill="#000000"/><rect x="132" y="148" width="14" height="14" fill="#000000"/>
+              <rect x="158" y="146" width="18" height="18" fill="#000000"/><rect x="186" y="148" width="10" height="12" fill="#000000"/>
+              <rect x="78" y="172" width="18" height="10" fill="#000000"/><rect x="108" y="168" width="12" height="16" fill="#000000"/><rect x="132" y="174" width="18" height="10" fill="#000000"/>
+              <rect x="162" y="176" width="12" height="18" fill="#000000"/><rect x="184" y="170" width="14" height="18" fill="#000000"/>
+              <rect x="80" y="188" width="14" height="10" fill="#000000"/><rect x="116" y="190" width="22" height="10" fill="#000000"/><rect x="148" y="190" width="10" height="10" fill="#000000"/>
+            </svg>
+            <div style="font-size: 0.72rem; color: var(--text-muted);">NMID: ID1026090000123 • Scan melalui M-Banking atau E-Wallet</div>
+          </div>
+        </div>
+
+        <!-- Upload Screenshot Bukti Transfer -->
+        <div class="pay-proof-upload-box">
+          <div style="font-size: 0.875rem; font-weight: 800; color: var(--navy-900);">
+            Kirim Screenshot Bukti Transfer <span class="required">*</span>
+          </div>
+          <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.4;">
+            Unggah tangkapan layar (screenshot) bukti transfer BCA atau QRIS sebagai syarat verifikasi pembayaran. Format JPG/PNG maks 5 MB.
+          </p>
+          <img src="" alt="Pratinjau Bukti Transfer" class="doc-upload-preview" id="pay-proof-preview" />
+          <div id="pay-proof-filename" style="font-size: 0.75rem; font-weight: 700; color: var(--primary-700);"></div>
+          <input type="file" id="pay-proof-input" class="visually-hidden" accept="image/jpeg,image/png,image/jpg" />
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;">
+            <label for="pay-proof-input" class="btn btn-outline-primary btn-sm" style="cursor: pointer; min-height: 44px;">
+              <i data-lucide="upload" style="width: 15px; height: 15px;"></i> Pilih Screenshot Bukti Transfer
+            </label>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-remove-pay-proof" style="display: none; color: #dc2626; min-height: 44px;">
+              Hapus
+            </button>
+          </div>
+        </div>
+
+        <p style="font-size: 0.75rem; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 0.65rem 0.85rem; border-radius: 8px; margin-top: 1rem;">
+          Setelah pembayaran dan bukti transfer dikirim (<strong>Lunas</strong>), data Anda otomatis masuk ke menu <strong>Penerimaan Siswa</strong> di akun tutor untuk memulai kelas aktif.
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btn-cancel-payment-modal">Batal</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-payment-submit">Konfirmasi &amp; Bayar Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL PREVIEW MODUL PEMBELAJARAN SISWA
+       ================================================================ -->
+  <div class="edukita-modal" id="student-module-modal" role="dialog" aria-modal="true" aria-labelledby="student-module-modal-title">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" id="student-module-modal-title">Ringkasan Modul Pembelajaran</h3>
+        <button type="button" class="modal-close-btn" id="btn-close-student-module-modal" aria-label="Tutup">
+          <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="student-module-modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btn-footer-close-student-module-modal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>
